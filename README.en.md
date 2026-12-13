@@ -1,4 +1,4 @@
-[简体中文](README.md) · [Download the offline tour](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html) · [36-second gameplay video](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/into-the-valley.mp4)
+[简体中文](README.md) · [Play in your browser](https://wuxie888.github.io/huangfeng-valley/) · [Download the offline tour](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html) · [36-second gameplay video](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/into-the-valley.mp4)
 
 # Huangfeng Valley · Flight of the Sword
 
@@ -10,7 +10,7 @@ This is an unofficial first-person xianxia tour inspired by Wang Yu’s *A Recor
 
 ## Start here
 
-Open the [single HTML file](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html) in a hardware-accelerated desktop browser with WebGL 2. Click once for sound. No account or network is needed during the tour.
+[Visit the valley](https://wuxie888.github.io/huangfeng-valley/) or open the [single HTML file](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html) in a hardware-accelerated desktop browser with WebGL 2. Click once for sound. No account is required. The single file works offline. The web version uses [GitHub Pages, which logs visitor IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Journal and sound settings stay in your browser.
 
 | On screen | What it does |
 | --- | --- |

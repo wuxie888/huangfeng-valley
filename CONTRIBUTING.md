@@ -50,3 +50,9 @@ npm run record -- --opening --landscape
 - 更新中文字体子集、重新导入高程和扫描模型的外部依赖见[素材准备](design/美术与交互.md)。
 
 提交前请检查 `git diff --check`。在 PR 中写下实际验证过的设备、浏览器和操作路径，并注明尚未覆盖的部分。
+
+## 在线版验证
+
+合入 `main` 后，CI 通过才会把 `dist/` 发布到 GitHub Pages。来自拉取请求的改动只构建和测试。修改静态资源时，请一并核对 `tools/pack.mjs` 的公开文件范围。
+
+执行 `npm run test:pages` 可从新的浏览器环境进入[在线版](https://wuxie888.github.io/huangfeng-valley/)，走完穿云、祭令和入门，再返回首页打开宗门图鉴。可用 `PAGES_URL` 指定本机静态站目录，`ENGINE=webkit` 切换引擎，`PROOFS` 指定截图目录。

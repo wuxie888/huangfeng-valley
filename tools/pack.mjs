@@ -1,4 +1,12 @@
-import { readFileSync as read, writeFileSync as write, mkdirSync, readdirSync } from 'node:fs'
+import {
+  readFileSync as read,
+  writeFileSync as write,
+  mkdirSync,
+  readdirSync,
+  mkdtempSync,
+  renameSync,
+  rmSync,
+} from 'node:fs'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 
@@ -8,6 +16,28 @@ mkdirSync(out, { recursive: true })
 const text = (path) => read(resolve(root, path), 'utf8')
 const uri = (file, mime) => 'data:' + mime + ';base64,' + read(resolve(root, file)).toString('base64')
 let html = text('index.html')
+// Fail closed on unexpected assets in the public directory or build output.
+const permitted = [
+  /^index\.html$/,
+  /^credits\.txt$/,
+  /^seal\.svg$/,
+  /^assets\/[\w-]+\.(?:js|css)$/,
+  /^art\/[\w-]+\.webp$/,
+  /^hall\/(?:\d\d\.webp|tour\.mp4)$/,
+  /^fonts\/(?:ofl-(?:ma|song)\.txt|(?:ma|song)\.woff2)$/,
+  /^sound\/(?:[\w-]+\.mp3|credits\.txt)$/,
+]
+function checkPublicFiles(directory, prefix = '') {
+  for (const item of readdirSync(directory, { withFileTypes: true })) {
+    const name = prefix + item.name
+    if (item.isDirectory() && ['assets', 'art', 'hall', 'fonts', 'sound'].includes(name)) {
+      checkPublicFiles(resolve(directory, item.name), name + '/')
+    } else if (!item.isFile() || !permitted.some((rule) => rule.test(name))) {
+      throw new Error('Unexpected file in static build: ' + name)
+    }
+  }
+}
+checkPublicFiles(root)
 const jsFile = html.match(/<script [^>]*src="([^"]+)"/)[1]
 const styleFile = html.match(/<link rel="stylesheet" [^>]*href="([^"]+)"/)[1]
 const thirdParty = ['three', 'three-mesh-bvh', 'lucide', 'tailwindcss']
@@ -88,7 +118,42 @@ const bundled = html
       '\n-->\n</body>',
   )
 write(resolve(out, '黄枫谷.html'), bundled)
-execFileSync('zip', ['-q', '-r', '-FS', resolve(out, '黄枫谷-静态站.zip'), '.', '-x', '*.DS_Store'], {
-  cwd: root,
-})
+// Apply the same-origin policy only to the static build. The standalone
+// download contains deliberately inlined script and CSS, and Vite dev uses HMR.
+const policy = [
+  "default-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "media-src 'self'",
+].join('; ')
+const head = '<meta charset="utf-8" />'
+if (!html.includes(head)) throw new Error('Static HTML is missing the charset marker')
+write(
+  resolve(root, 'index.html'),
+  html.replace(
+    head,
+    head +
+      '\n    <meta name="referrer" content="no-referrer" />' +
+      '\n    <meta http-equiv="Content-Security-Policy" content="' +
+      policy +
+      '" />',
+  ),
+)
+
+// Always create a fresh archive. Updating an older zip can preserve its
+// host-specific owner IDs and extra timestamps even when -X is passed.
+const temp = mkdtempSync(resolve(out, '.pack-'))
+try {
+  const zip = resolve(temp, 'site.zip')
+  execFileSync('zip', ['-q', '-X', '-r', zip, '.', '-x', '*.DS_Store'], { cwd: root })
+  renameSync(zip, resolve(out, '黄枫谷-静态站.zip'))
+} finally {
+  rmSync(temp, { recursive: true, force: true })
+}
 console.log('Offline file ready (' + (Buffer.byteLength(bundled) / 1048576).toFixed(2) + ' MiB).')

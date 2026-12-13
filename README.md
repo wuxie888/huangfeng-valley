@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/wuxie888/huangfeng-valley/releases/latest"><img src="docs/entrance.jpg" alt="黄枫谷 · 御剑行。晨光照过太岳群峰，瀑布从峰顶殿宇下流入云海" width="100%"></a>
+  <a href="https://wuxie888.github.io/huangfeng-valley/"><img src="docs/entrance.jpg" alt="黄枫谷 · 御剑行。晨光照过太岳群峰，瀑布从峰顶殿宇下流入云海" width="100%"></a>
 </p>
 
 <h1 align="center">黄枫谷 · 御剑行</h1>
@@ -7,9 +7,10 @@
 <p align="center">一枚升仙令，一趟从太岳云海到山中坊市的第一人称御剑之旅。</p>
 
 <p align="center">
-  <a href="https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html"><strong>下载离线版</strong></a>　·　
-  <a href="https://github.com/wuxie888/huangfeng-valley/releases/latest/download/into-the-valley.mp4">36 秒实机短片</a>　·　
-  <a href="docs/guide.md">游山手记</a>　·　
+  <a href="https://wuxie888.github.io/huangfeng-valley/"><strong>在线入谷</strong></a>　·
+  <a href="https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html">下载离线版</a>　·
+  <a href="https://github.com/wuxie888/huangfeng-valley/releases/latest/download/into-the-valley.mp4">36 秒实机短片</a>　·
+  <a href="docs/guide.md">游山手记</a>　·
   <a href="README.en.md">English</a>
 </p>
 
@@ -32,7 +33,9 @@
 
 ## 第一次来
 
-下载[单文件 HTML](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html)，用启用了硬件加速和 WebGL 2 的桌面浏览器打开。场景、配乐、图鉴和影片都在文件里，游览时无需联网或登录。首次点击后开启声音。
+直接[在线游览](https://wuxie888.github.io/huangfeng-valley/)，或下载[单文件 HTML](https://github.com/wuxie888/huangfeng-valley/releases/latest/download/huangfeng-valley.html)，用启用了硬件加速和 WebGL 2 的桌面浏览器打开。场景、配乐、图鉴和影片都在文件里，游览时无需联网或登录。首次点击后开启声音。
+
+在线版由 GitHub Pages 托管，GitHub 会[记录访问者的 IP 地址](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)。游戏只在浏览器本地保存入门手记和音量设置，不上传游戏进度。
 
 - **踏入仙途**　点一次，约 7 秒落到溪边，自动祭令。约 28 秒后登上观云台，按空格御剑。想略过穿云可点「跳过」。
 - **云游全谷**　沿 140 秒航线飞过山门、药园与坊市。拖动视角或按方向键随时接管。
