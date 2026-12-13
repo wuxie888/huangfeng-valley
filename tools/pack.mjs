@@ -21,6 +21,7 @@ const permitted = [
   /^index\.html$/,
   /^credits\.txt$/,
   /^seal\.svg$/,
+  /^cover-v1\.jpg$/,
   /^assets\/[\w-]+\.(?:js|css)$/,
   /^art\/[\w-]+\.webp$/,
   /^hall\/(?:\d\d\.webp|tour\.mp4)$/,
@@ -64,7 +65,7 @@ const artwork = {
 }
 const credits = [
   '黄枫谷 · 御剑行',
-  '受忘语《凡人修仙传》启发的原创三维同人游览作品。场景比例、路线、建筑、人物和游历为创作演绎，未使用影视原片、游戏资源与配音。\n天空远景、部分草木、云气、地砖、石雕及梁枋纹样以及首页宗门远景、书法题字使用 OpenAI 内置图像生成工具制作。',
+  '受忘语《凡人修仙传》启发的原创三维同人游览作品。场景比例、路线、建筑、人物和游历为创作演绎，未使用影视原片、游戏资源与配音。\n天空远景、部分草木、云气、地砖、石雕及梁枋纹样以及首页宗门远景、书法题字和分享封面使用 OpenAI 内置图像生成工具制作。',
   'Original project source code · MIT License\n' + text('../LICENSE'),
   text('../NOTICE.md'),
   text('sound/credits.txt'),

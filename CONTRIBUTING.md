@@ -55,4 +55,6 @@ npm run record -- --opening --landscape
 
 合入 `main` 后，CI 通过才会把 `dist/` 发布到 GitHub Pages。来自拉取请求的改动只构建和测试。修改静态资源时，请一并核对 `tools/pack.mjs` 的公开文件范围。
 
+分享卡片由 `index.html` 的静态标签和 `public/cover-v1.jpg` 提供。更换封面时请更新文件名版本、图片尺寸、替代文字及对应的打包规则。迁移站点时还要同步修改规范网址和图片的绝对地址。`npm test` 会用 `tests/share-card.test.mjs` 核对标签和 JPEG 文件。
+
 执行 `npm run test:pages` 可从新的浏览器环境进入[在线版](https://wuxie888.github.io/huangfeng-valley/)，走完穿云、祭令和入门，再返回首页打开宗门图鉴。可用 `PAGES_URL` 指定本机静态站目录，`ENGINE=webkit` 切换引擎，`PROOFS` 指定截图目录。
