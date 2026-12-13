@@ -1,0 +1,33 @@
+# Installations and local exports
+node_modules/
+dist/
+dist-*/
+.vite/
+.playwright/
+.capture-*/
+playwright-report/
+test-results/
+coverage/
+*.log
+/成品/
+/存档/
+/README.local.md
+
+# Historical A/B audio comparison requires local third-edition recordings
+/tools/listen.mjs
+/tools/listen.html
+/tests/listen.mjs
+
+# Private configuration and workstation metadata
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

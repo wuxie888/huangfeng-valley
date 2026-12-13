@@ -1,0 +1,38 @@
+{
+  "name": "huangfeng-valley",
+  "version": "0.1.0",
+  "description": "黄枫谷 · 御剑行 — A first-person xianxia valley in Three.js and WebGL 2",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuxie888/huangfeng-valley.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node tools/pack.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:home": "node tests/home.mjs",
+    "test:sound": "node tests/sound.mjs",
+    "test:extras": "node tests/extras.mjs",
+    "record": "node tools/record.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "test:boarding": "node tests/boarding.mjs",
+    "test:tour": "node tests/long-run.mjs",
+    "test:production": "node tests/production.mjs"
+  },
+  "dependencies": {
+    "lucide": "^0.544.0",
+    "three": "^0.180.0",
+    "three-mesh-bvh": "^0.9.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "playwright": "^1.58.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
+  }
+}

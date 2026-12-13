@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#192f31" />
+    <meta name="description" content="仰望太岳山门，沿洗尘溪穿过问道长廊，御剑游览云海间的黄枫谷。" />
+    <title>黄枫谷 · 御剑行</title>
+    <link rel="icon" href="./seal.svg" type="image/svg+xml" />
+  </head>
+  <body data-home="title">
+    <main>
+      <canvas id="land" tabindex="0" aria-label="黄枫谷三维游览，空格祭令入山，拖动环顾，N 打开山河图。"></canvas>
+      <section id="titleScreen" aria-label="黄枫谷首页" hidden>
+        <div id="titleVeil"></div>
+        <div class="home-content">
+          <h1 class="brushmark"><img id="titleInk" alt="黄枫谷" draggable="false" /><span aria-hidden="true">太岳</span></h1>
+          <div class="title-series"><i></i>凡人修仙传<em>·</em>御剑行<i></i></div>
+          <p class="title-place">天南越国，太岳山脉，七大派之一。</p>
+          <button id="enterValley" disabled>
+            <svg aria-hidden="true" viewBox="0 0 368 68" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="leafGold" x2="0%" y2="100%"><stop stop-color="#ffe9b2"/><stop offset=".58" stop-color="#efd193"/><stop offset="1" stop-color="#c79553"/></linearGradient>
+                <path id="brace" d="M0 34h34m-29 0c14-2 19-5 31-16l9-10M5 34c14 2 19 5 31 16l9 10M24 34l20-18h8M24 34l20 18h8M35 34l13-11v7l-6 4 6 4v7Z" />
+              </defs>
+              <path d="M11 34 41 5h286l30 29-30 29H41Z" fill="none" stroke="#ffe2a0"/>
+              <path d="M20 34 45 9H323L348 34 323 59H45Z" fill="url(#leafGold)"/>
+              <path d="M26 34l23-21h270l23 21-23 21H49Z" fill="none" stroke="#976d3e" stroke-width=".75"/>
+              <g fill="none" stroke="#f8db95" stroke-width="1"><use href="#brace"/><use href="#brace" transform="translate(368 0) scale(-1 1)"/></g>
+              <g fill="#80603a"><path d="m55 34 7-3 3-5 3 5 7 3-7 3-3 5-3-5z"/><path d="m313 34-7-3-3-5-3 5-7 3 7 3 3 5 3-5z"/></g>
+            </svg>
+            <span>踏入仙途</span>
+          </button>
+          <nav class="home-doors" aria-label="山中游历">
+            <button id="autoValley"><i data-icon="tour"></i>云游全谷</button>
+            <button id="openAtlas" aria-haspopup="dialog"><i data-icon="book"></i>宗门图鉴</button>
+            <button id="openMedia" aria-haspopup="dialog"><i data-icon="reel"></i>观影留声</button>
+          </nav>
+        </div>
+        <canvas id="specks" aria-hidden="true"></canvas>
+        <button id="skipDescent" hidden>跳过<i data-icon="skip"></i></button>
+      </section>
+      <div id="hud" class="absolute inset-0 select-none">
+        <div id="shade"></div>
+        <div class="actions flex items-center" aria-label="游览工具">
+          <button id="atlasOpen" aria-label="山河图 · N" aria-haspopup="dialog" data-icon="map"></button>
+          <button id="sound" aria-label="静音" aria-pressed="true" data-icon="sound"></button>
+          <button id="full" aria-label="全屏" data-icon="full"></button>
+          <button id="homeSettings" aria-label="画质与声音设置" aria-haspopup="dialog" data-icon="settings"></button>
+          <button id="settings" aria-label="游览菜单" aria-haspopup="dialog" data-icon="menu"></button>
+        </div>
+        <div id="caption" role="status">
+          <h1>黄枫谷</h1>
+          <span class="seal">太岳</span>
+        </div>
+        <button id="action" class="summon"><span>祭出升仙令</span></button>
+        <button id="engage" hidden><kbd>F</kbd><span></span></button>
+        <section id="entry" aria-live="polite" hidden>
+          <strong></strong><p></p>
+          <button id="read" hidden>展开画册</button>
+          <button id="continue" hidden></button>
+        </section>
+        <button id="tourStop" hidden><i data-icon="pause"></i>接管飞剑</button>
+        <div id="hint" role="status" hidden></div>
+        <section id="touch" aria-label="触屏操作">
+          <div id="pad"><div></div></div>
+          <div class="buttons">
+            <button id="faster" data-icon="wind" aria-label="长按加速"></button>
+            <button id="up" data-icon="up" aria-label="升高"></button>
+            <button id="down" data-icon="down" aria-label="降低"></button>
+            <button id="foot">收剑</button>
+          </div>
+        </section>
+      </div>
+      <button id="returnUI" aria-label="显示界面" data-icon="eye" hidden></button>
+      <div id="notice" role="status"></div>
+      <dialog id="atlas" aria-labelledby="atlas-title">
+        <div class="atlas-inner">
+          <section class="map-plate" aria-label="黄枫谷移步地图">
+            <div id="map"><canvas width="1600" height="1400" aria-hidden="true"></canvas>
+            <div id="markers"></div><i id="you" title="此刻所在"></i></div>
+          </section>
+          <section class="atlas-copy">
+            <h2 id="atlas-title">黄枫谷</h2>
+            <p class="atlas-hint">点选图中的地名，即可移步。</p>
+            <h3>初入山门</h3>
+            <div id="marks"></div>
+            <p id="story"></p>
+            <button id="reread" hidden>翻读《草木图》</button>
+            <button id="nextPlace"></button>
+            <div class="atlas-links">
+              <button id="boardShip">乘接引舟</button><button id="daybook">更多去处</button>
+            </div>
+            <p class="credit">地形数据　Mapzen · USGS</p>
+          </section>
+          <button id="closeAtlas" aria-label="合起山河图" data-icon="close"></button>
+        </div>
+      </dialog>
+      <dialog id="album" aria-labelledby="folio-name">
+        <article>
+          <div class="leaf-image"><img id="plate" alt="" /><small id="source"></small></div>
+          <div class="leaf-copy">
+            <h3 id="folio-name">草木图</h3>
+            <h2 id="botany"></h2>
+            <div id="verse"></div>
+            <span id="stamp"></span>
+          </div>
+        </article>
+        <div class="leaf-tools">
+         <button id="previousLeaf">上一页</button>
+         <span id="pageNumber"></span>
+         <button id="nextLeaf">下一页</button>
+         <button id="putAway">合卷</button>
+        </div>
+      </dialog>
+      <dialog id="titleSettings" aria-labelledby="title-setting-label">
+        <div class="flex items-center justify-between">
+          <h2 id="title-setting-label">画质与声音</h2>
+          <button id="dismissSettings" aria-label="关闭设置" data-icon="close"></button>
+        </div>
+      </dialog>
+      <dialog id="menu" aria-labelledby="nav-title">
+        <div class="flex items-center justify-between">
+          <h2 id="nav-title">黄枫谷</h2>
+          <button aria-label="关闭菜单" data-icon="close" id="close"></button>
+        </div>
+        <button id="tour" class="tour flex items-center justify-between w-full">
+          <span class="flex items-center"><i data-icon="tour"></i><span>云游全谷</span></span>
+          <small>自动御剑 · 140 秒</small>
+        </button>
+        <button class="tour flex items-center justify-between w-full" id="mapFromMenu">
+          <span class="flex items-center"><i data-icon="map"></i>山河图</span><small>入门手记 · <span id="score">0 / 5</span></small>
+        </button>
+        <div class="mix-levels">
+          <label><span>配乐</span><input id="musicVolume" type="range" min="0" max="100" step="1" aria-label="配乐音量" /><output id="musicValue" for="musicVolume"></output></label>
+          <label><span>环境与音效</span><input id="worldVolume" type="range" min="0" max="100" step="1" aria-label="环境与音效音量" /><output id="worldValue" for="worldVolume"></output></label>
+        </div>
+        <button id="backTitle"><i data-icon="home"></i>返回首页</button>
+        <h3>移步换景</h3>
+        <div id="places" class="grid grid-cols-3"></div>
+        <h3>山中时辰</h3>
+        <div id="lights" class="grid grid-cols-3">
+          <button data-light="0"><i data-icon="sun"></i>晨光</button>
+          <button data-light="1"><i data-icon="dusk"></i>暮霞</button>
+          <button data-light="2"><i data-icon="moon"></i>月夜</button>
+        </div>
+        <div class="quality flex items-center justify-between">
+          <span>画质</span>
+          <div id="quality">
+            <button data-level="0">流畅</button>
+            <button data-level="1" aria-pressed="true">自动</button>
+            <button data-level="2">精细</button>
+          </div>
+        </div>
+        <div class="tools flex">
+          <button id="capture"><i data-icon="camera"></i>留影</button>
+          <button id="hide"><i data-icon="eyeOff"></i>隐藏界面</button>
+        </div>
+        <h3>御剑心诀</h3>
+        <div id="keys">
+          <dl><dt>互动 · 山河图</dt><dd>F · N</dd></dl>
+          <dl>
+            <dt>移动 · 环顾</dt>
+            <dd>W A S D · 拖动画面</dd>
+          </dl>
+          <dl>
+            <dt>御剑 · 收剑</dt>
+            <dd>空格 · F</dd>
+          </dl>
+          <dl>
+            <dt>上升 · 下降 · 加速</dt>
+            <dd>E 或空格 · Q · Shift</dd>
+          </dl>
+          <dl>
+            <dt>云游 · 留影 · 隐藏界面</dt>
+            <dd>G · P · H</dd>
+          </dl>
+          <dl>
+            <dt>时辰 · 静音 · 菜单</dt>
+            <dd>T · M · Esc</dd>
+          </dl>
+        </div>
+        <p id="touchHelp">左手推动摇杆，右手拖动环顾。长按风纹加速，轻点箭头升降。靠近平地可以收剑步行。</p>
+        <p class="credit">非官方同人游览 · 场景为原创演绎<br>地形 Mapzen · USGS　素材 Poly Haven · The Met</p>
+      </dialog>
+      <div id="loading" role="status">
+        <div class="loading-title">黄枫谷</div>
+        <div class="line"><i></i></div>
+        <p>正在入山</p>
+        <button id="retry" hidden>重新进入</button>
+      </div>
+      <noscript>请开启 JavaScript 后进入黄枫谷。</noscript>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

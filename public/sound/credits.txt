@@ -1,0 +1,52 @@
+黄枫谷 · 谷中声景
+
+配乐
+《枫起太岳》与《檐下春声》由本项目使用 MusicAPI Sonic v6 以文字描述分别生成，选择两个器乐版本做剪辑、均衡、响度调整与实时混音。未使用《凡人修仙传》的影视或游戏原声。下列 CC0 说明仅涉及实录素材，不包含生成配乐。
+https://docs.musicapi.ai/sonic-instructions
+https://musicapi.ai/terms
+
+实录
+下列素材来自 Freesound 作者发布的录音，各作品页面标为 CC0 1.0。
+https://creativecommons.org/publicdomain/zero/1.0/
+制作中按场景进行了节选、淡入淡出、均衡、响度调整、循环衔接、空间定位、变速或移调，并转码为 MP3。
+
+乐器
+古筝单音 · Pufermufin
+https://freesound.org/people/Pufermufin/sounds/396868/
+台北花盆鼓，鼓心重击和轻击 · sazanami12
+https://freesound.org/people/sazanami12/sounds/856549/
+https://freesound.org/people/sazanami12/sounds/856550/
+青铜寺钟单击 · tec_studio
+https://freesound.org/people/tec_studio/sounds/668647/
+
+山谷
+山风及阵风 · Partiels
+https://freesound.org/people/Partiels/sounds/688899/
+春日林鸟 · bajko
+https://freesound.org/people/bajko/sounds/385280/
+竹枝与竹叶 · klinkenstecker
+https://freesound.org/people/klinkenstecker/sounds/850004/
+林间溪流 · TRP
+https://freesound.org/people/TRP/sounds/567730/
+石桥边的山瀑 · BonnyOrbit
+https://freesound.org/people/BonnyOrbit/sounds/442479/
+桂林雨后虫鸣与水声 · lastraindrop
+https://freesound.org/people/lastraindrop/sounds/744133/
+
+日常
+北京景山公园人群 · Lenguaverde
+https://freesound.org/people/Lenguaverde/sounds/401906/
+瓷杯落碟 · bowlingballout
+https://freesound.org/people/bowlingballout/sounds/568758/
+倒水 · nikerk
+https://freesound.org/people/nikerk/sounds/764761/
+石地脚步 · xkeril
+https://freesound.org/people/xkeril/sounds/677069/
+翻书 · pierreluclandry
+https://freesound.org/people/pierreluclandry/sounds/840192/
+帆船木料 · craigsmith
+https://freesound.org/people/craigsmith/sounds/675785/
+风铃 · ayustat2001
+https://freesound.org/people/ayustat2001/sounds/501168/
+炉火 · BonnyOrbit
+https://freesound.org/people/BonnyOrbit/sounds/484337/

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0b1717">
+<title>黄枫谷 · 游山册</title>
+<style>
+@font-face{font-family:Brush;src:url("data:font/woff2;base64,%%BRUSH%%") format("woff2");font-display:swap}
+:root{--gold:#e6c38c;--rule:#ac956854;--side:clamp(12px,3.1vw,60px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#233936,#0c1919 75%);color:#f1ead8;font:16px 'Songti SC',STSong,'Noto Serif CJK SC',serif;min-height:100dvh}
+main{margin:auto;max-width:2200px;padding:0 var(--side) max(env(safe-area-inset-bottom),10px);min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto auto;row-gap:clamp(8px,1.25vh,18px)}
+button,a{background:none;padding:0;cursor:pointer;color:inherit;text-decoration:none;border:0;display:inline-flex;align-items:center;justify-content:center;font:inherit;transition:color .18s;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:hover,a:hover{color:var(--gold)}
+header,footer,.tools,.mark,nav,.line,.tool,.intro{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:18px}
+header{border-bottom:1px solid var(--rule);height:clamp(58px,7.6vh,92px)}
+.mark{gap:.82rem}
+h1,h2,p{font-weight:400;margin:0}
+h1{font:clamp(30px,4vh,44px) Brush,STKaiti,serif;letter-spacing:.095em}
+.stamp{writing-mode:vertical-rl;font:14px Brush,serif;color:#f9e6ce;background:#9f4329;box-shadow:0 0 0 1px #ae5736,inset 0 0 0 1px #f0b28088;border:2px solid #9d4129;padding:2px 1px;transform:rotate(3deg)}
+.mark>span{font-size:15px;letter-spacing:.32em;color:var(--gold);margin-left:.3rem}
+.tools{gap:clamp(10px,2.24vw,44px);letter-spacing:.085em}
+.tool{min-height:42px;gap:9px;font-size:14px}
+.tool[aria-pressed=true]{color:var(--gold)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.47;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#stage{position:relative;display:grid;place-items:center;touch-action:pan-y pinch-zoom;min-height:46vh}
+#stage img{width:100%;height:100%;object-fit:contain;position:absolute;user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+footer{border-top:1px solid var(--rule);padding-top:11px}
+#location{font-size:13px;letter-spacing:.12em;color:var(--gold)}
+h2{font-size:clamp(22px,2.77vh,32px);letter-spacing:.13em}
+.intro{gap:clamp(12px,2.4vw,46px);line-height:1.5}
+.intro div{flex-shrink:0}
+#description{letter-spacing:.058em;font-size:clamp(14px,1.51vh,17px);color:#d8d7c9;text-wrap:balance}
+nav{gap:clamp(8px,1.42vw,26px);flex-shrink:0}
+nav button{width:46px;height:46px;color:var(--gold)}
+nav svg{width:39px;height:28px}
+#count{font:17px Georgia,serif;letter-spacing:.104em;font-variant-numeric:tabular-nums}
+#count span{color:#b2b7a9;font-size:.895em}
+#roll {display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:5px 1px;max-width:calc(100vw - 2 * var(--side));min-width:0;justify-content:safe center;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+#roll::-webkit-scrollbar{display:none}
+#roll button{position:relative;padding:3px;flex:0 0 auto;opacity:.54;border:1px solid transparent;scroll-snap-align:center;transition:opacity .25s}
+#roll button[aria-current=true],#roll button:hover,#roll button:focus-visible{opacity:1}
+#roll button[aria-current=true]{border-color:var(--gold)}
+#roll img{height:clamp(37px,5.1vh,70px);aspect-ratio:16/9;object-fit:cover}
+#roll span{display:none}
+.grid main{display:block}
+.grid #stage,.grid footer{display:none}
+.grid #roll{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,95vw),1fr));gap:18px 20px;overflow:visible;padding-top:19px}
+.grid #roll button{opacity:1;flex-direction:column;align-items:stretch;border:0;text-align:left;padding:0 0 4px}
+.grid #roll button:hover img{filter:brightness(1.12)}
+.grid #roll span{display:flex;gap:14px;align-items:center;padding:8px 0;letter-spacing:.16em}
+.grid #roll img{width:100%;height:auto;background:#152520}
+.grid #roll b{font:14px Georgia,serif;color:var(--gold)}
+.grid #roll [aria-current=true] span{color:var(--gold)}
+.grid #save,.grid #large{display:none}
+.zoom main{padding:0;display:block}
+.zoom #stage{position:fixed;inset:0;background:#070d0e;touch-action:pan-y pinch-zoom}
+.zoom #stage img{cursor:zoom-out}
+.zoom header,.zoom footer,.zoom #roll{display:none}
+#leave{position:fixed;right:calc(18px + env(safe-area-inset-right));top:calc(15px + env(safe-area-inset-top));background:#0a171895;width:44px;height:44px;border-radius:50%;display:none}
+.zoom #leave{display:flex}
+@media(max-width:750px){
+  .tool span{display:none}
+  .tools{gap:5px}
+  .tool{min-width:39px}
+  .mark{gap:7px}
+  .mark>span{font-size:14px;letter-spacing:.17em}
+  .stamp{font-size:11px}
+  main{grid-template-rows:auto auto auto 1fr;align-items:center;gap:14px;min-height:100svh}
+  #stage{aspect-ratio:16/9;min-height:0;align-self:center}
+  #roll{align-self:start;gap:6px}
+  #roll img{height:55px}
+  footer{position:relative;align-items:flex-start;padding-top:15px}
+  .intro{display:block}
+  #description{margin-top:14px;line-height:1.9;min-height:3.8em;font-size:16px}
+  #location{font-size:12px}
+  .intro h2{font-size:24px;letter-spacing:.085em}
+  nav{position:absolute;right:0;top:20px;gap:2px}
+  nav button{width:37px}
+  nav svg{width:29px}
+  #count{font-size:14px}
+  .grid #roll{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  .grid #roll span{letter-spacing:.075em;font-size:15px;gap:7px}
+  .zoom #stage{aspect-ratio:auto}
+}
+@media(max-aspect-ratio:4/5) and (min-height:620px){
+  body:not(.grid):not(.zoom) #roll{
+    display:grid;grid-auto-flow:column;align-self:stretch;align-content:center;justify-content:start;
+    grid-auto-columns:min(44%,calc((100svh - 55vw - 280px) * .64));
+    grid-template-rows:repeat(2,min-content);
+    gap:8px;padding-block:6px
+  }
+  body:not(.grid):not(.zoom) #roll img{width:100%;height:auto;aspect-ratio:16/9}
+}
+@media(max-aspect-ratio:3/5) and (min-height:730px){
+  body:not(.grid):not(.zoom) #roll{
+    grid-template-rows:repeat(3,min-content);
+    grid-auto-columns:min(43%,calc((100svh - 55vw - 296px) * .525))
+  }
+}
+@media(max-width:370px){.mark .stamp{display:none}.intro h2{font-size:20px}}
+@media(max-height:530px) and (orientation:landscape){
+  main{display:grid;gap:4px;grid-template-rows:auto 1fr auto}
+  header{height:43px}
+  #stage{aspect-ratio:auto;height:100%;width:100%;min-height:185px}
+  .intro{display:flex;gap:14px}
+  .intro h2{font-size:17px}
+  #location,.stamp,#roll,#description{display:none}
+  nav{position:static}
+  footer{align-items:center;padding-top:0}
+  h1{font-size:23px}
+  .grid #roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mark"><h1>黄枫谷</h1><div class="stamp">太岳</div><span>游山册</span></div>
+<div class="tools">
+<button class="tool" id="overview" title="总览" aria-label="总览" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>总览</span></button>
+<a class="tool" id="save" title="存下原图" aria-label="存下原图" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg><span>存下原图</span></a>
+<button class="tool" id="large" title="大图" aria-label="大图"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><span>大图</span></button>
+</div></header>
+<div id="stage"><img id="photo" alt="" draggable="false" /></div>
+<footer>
+<div class="intro" aria-live="polite"><div><span id="location"></span><h2 id="name"></h2></div><p id="description"></p></div>
+<nav aria-label="翻页">
+<button id="prev" title="上一景" aria-label="上一景"><svg viewBox="0 0 36 24"><path d="M33 12H3m10-9L3 12l10 9"/></svg></button>
+<div id="count"></div>
+<button id="next" title="下一景" aria-label="下一景"><svg viewBox="0 0 36 24"><path d="M3 12h30M23 3l10 9-10 9"/></svg></button>
+</nav>
+</footer>
+<div id="roll" aria-label="二十一景"></div>
+<button id="leave" title="合起大图" aria-label="合起大图"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+</main>
+<script>
+const plates=/*PLATES*/[]
+const $=id=>document.getElementById(id), fmt=n=>String(n).padStart(2,'0')
+const roll=$('roll'), body=document.body
+let current=0,touchStart,moved=false
+function center(){
+  const item=roll.children[current]
+  if(!item||!roll.clientWidth)return
+  roll.scrollLeft=item.offsetLeft-roll.offsetLeft+(item.offsetWidth-roll.clientWidth)/2
+}
+function overview(on){
+  body.classList.toggle('grid',on)
+  const text=on?'返回单景':'总览'
+  $('overview').setAttribute('aria-pressed',String(on))
+  $('overview').setAttribute('aria-label',text)
+  $('overview').title=text
+  $('overview').querySelector('span').textContent=text
+  if(!on){window.scrollTo(0,0);center()}
+}
+function zoom(on){
+  body.classList.toggle('zoom',on)
+  if(on)$('leave').focus({preventScroll:true})
+  else {$('large').focus({preventScroll:true});center()}
+}
+function show(next){
+  current=(next+plates.length)%plates.length
+  const entry=plates[current]
+  $('location').textContent=entry.where
+  $('description').textContent=entry.detail
+  $('name').textContent=entry.title
+  $('photo').alt=entry.title+'。'+entry.detail
+  $('photo').src=entry.image
+  $('save').href=entry.image
+  $('save').download='黄枫谷-'+fmt(current+1)+'-'+entry.title+'.jpg'
+  $('count').innerHTML=fmt(current+1)+' <span>/ '+plates.length+'</span>'
+  for(const [i,button] of Array.from(roll.children).entries())button.setAttribute('aria-current',String(i===current))
+  if(!body.classList.contains('grid'))center()
+  history.replaceState(null,'','#'+String(current+1))
+}
+for(const [i,entry] of plates.entries()){
+  const btn=document.createElement('button')
+  btn.title=entry.title
+  btn.setAttribute('aria-label',fmt(i+1)+' '+entry.title)
+  btn.innerHTML='<img draggable="false" alt=""/><span><b>'+fmt(i+1)+'</b>'+entry.title+'</span>'
+  btn.firstChild.src=entry.image
+  btn.onclick=()=>{if(body.classList.contains('grid'))overview(false);show(i)}
+  roll.append(btn)
+}
+$('prev').onclick=()=>show(current-1)
+$('next').onclick=()=>show(current+1)
+$('overview').onclick=()=>overview(!body.classList.contains('grid'))
+$('large').onclick=()=>zoom(true)
+$('leave').onclick=()=>zoom(false)
+$('photo').onclick=()=>{if(!moved)zoom(!body.classList.contains('zoom'));moved=false}
+$('stage').addEventListener('pointerdown',e=>{touchStart=[e.clientX,e.clientY];moved=false})
+$('stage').addEventListener('pointerup',e=>{
+  if(!touchStart)return
+  const dx=e.clientX-touchStart[0],dy=e.clientY-touchStart[1]
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){moved=true;show(current+(dx>0?-1:1))}
+  touchStart=null
+})
+window.onresize=()=>{if(!body.classList.contains('grid'))center()}
+window.onkeydown=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.key==='Escape'){
+    if(body.classList.contains('zoom'))zoom(false)
+    else if(body.classList.contains('grid'))overview(false)
+    return
+  }
+  if(body.classList.contains('grid'))return
+  if(e.key==='ArrowLeft')show(current-1)
+  else if(e.key==='ArrowRight')show(current+1)
+  else if(e.key==='Home')show(0)
+  else if(e.key==='End')show(plates.length-1)
+  else return
+  e.preventDefault()
+}
+show(Math.min(plates.length,Math.max(1,parseInt(location.hash.slice(1),10)||1))-1)
+</script>
+</body></html>
